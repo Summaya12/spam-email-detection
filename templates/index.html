@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        House Price Prediction
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="card">
+
+            <div class="header">
+
+                <h1>
+                    🏠 House Price Prediction
+                </h1>
+
+                <p>
+                    Machine Learning Powered Price Estimator
+                </p>
+
+            </div>
+
+
+            {% if error %}
+
+            <div class="alert error">
+
+                {{ error }}
+
+            </div>
+
+            {% endif %}
+
+
+            {% if prediction %}
+
+            <div class="result">
+
+                <h2>
+                    Estimated House Price
+                </h2>
+
+                <div class="price">
+
+                    {{ prediction }}
+
+                </div>
+
+                <p>
+                    Estimated using a Random Forest Machine
+                    Learning model.
+                </p>
+
+            </div>
+
+            {% endif %}
+
+
+            <form
+                method="POST"
+                action="/"
+            >
+
+                <div class="form-grid">
+
+
+                    <div class="form-group">
+
+                        <label for="area">
+                            Area (sq ft)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="area"
+                            name="area"
+                            min="1"
+                            step="1"
+                            placeholder="e.g. 2000"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="bedrooms">
+                            Bedrooms
+                        </label>
+
+                        <input
+                            type="number"
+                            id="bedrooms"
+                            name="bedrooms"
+                            min="1"
+                            max="20"
+                            placeholder="e.g. 3"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="bathrooms">
+                            Bathrooms
+                        </label>
+
+                        <input
+                            type="number"
+                            id="bathrooms"
+                            name="bathrooms"
+                            min="1"
+                            max="10"
+                            placeholder="e.g. 2"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="stories">
+                            Stories
+                        </label>
+
+                        <input
+                            type="number"
+                            id="stories"
+                            name="stories"
+                            min="1"
+                            max="10"
+                            placeholder="e.g. 2"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="parking">
+                            Parking Spaces
+                        </label>
+
+                        <input
+                            type="number"
+                            id="parking"
+                            name="parking"
+                            min="0"
+                            max="10"
+                            placeholder="e.g. 2"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="age">
+                            House Age
+                        </label>
+
+                        <input
+                            type="number"
+                            id="age"
+                            name="age"
+                            min="0"
+                            max="200"
+                            placeholder="e.g. 5"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="predict-button"
+                >
+
+                    Predict House Price
+
+                </button>
+
+            </form>
+
+
+            <div class="footer">
+
+                <p>
+                    Built with Python, Flask,
+                    Scikit-learn and Machine Learning.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script
+        src="{{ url_for('static', filename='js/script.js') }}"
+    ></script>
+
+</body>
+
+</html>
